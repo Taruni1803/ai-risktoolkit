@@ -1,0 +1,156 @@
+{
+  "data_source": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+  "method": {
+    "holdout": "20% stratified test split using the fixed seed from src/model.py",
+    "baseline": "saved logistic regression pipeline",
+    "proxy_test": "retrained logistic regression pipeline with X2 (SEX) excluded",
+    "demographic_parity_difference": "Fairlearn MetricFrame between-group difference in selection_rate",
+    "equalized_odds_difference": "maximum Fairlearn MetricFrame between-group difference in true_positive_rate and false_positive_rate",
+    "age_bands": [
+      "under_25",
+      "25_34",
+      "35_44",
+      "45_54",
+      "55_plus"
+    ]
+  },
+  "metric_definitions": {
+    "demographic_parity_difference": {
+      "data_source": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+      "method": "Fairlearn MetricFrame between-group difference in selection_rate"
+    },
+    "equalized_odds_difference": {
+      "data_source": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+      "method": "Maximum Fairlearn MetricFrame between-group difference in true_positive_rate and false_positive_rate"
+    }
+  },
+  "note": "Metric computation passing is not a fairness verdict; interpret gaps in the context of group sizes, data limitations, and policy.",
+  "results": {
+    "baseline": {
+      "gender": {
+        "metrics": {
+          "demographic_parity_difference": 0.024747072455370014,
+          "equalized_odds_difference": 0.032618459204237144
+        },
+        "group_metrics": {
+          "1": {
+            "selection_rate": 0.09200666111573688,
+            "true_positive_rate": 0.25846702317290554,
+            "false_positive_rate": 0.041281912004345465
+          },
+          "2": {
+            "selection_rate": 0.06725958866036687,
+            "true_positive_rate": 0.2258485639686684,
+            "false_positive_rate": 0.024364406779661018
+          }
+        },
+        "metric_frame_differences": {
+          "selection_rate": 0.024747072455370014,
+          "true_positive_rate": 0.032618459204237144,
+          "false_positive_rate": 0.016917505224684447
+        }
+      },
+      "age_band": {
+        "metrics": {
+          "demographic_parity_difference": 0.04817822689848946,
+          "equalized_odds_difference": 0.0550828546336688
+        },
+        "group_metrics": {
+          "25_34": {
+            "selection_rate": 0.061953931691818905,
+            "true_positive_rate": 0.21499013806706113,
+            "false_positive_rate": 0.023371456986573842
+          },
+          "35_44": {
+            "selection_rate": 0.0803234501347709,
+            "true_positive_rate": 0.2446043165467626,
+            "false_positive_rate": 0.03268428372739916
+          },
+          "45_54": {
+            "selection_rate": 0.0919674039580908,
+            "true_positive_rate": 0.2641509433962264,
+            "false_positive_rate": 0.03554868624420402
+          },
+          "55_plus": {
+            "selection_rate": 0.11013215859030837,
+            "true_positive_rate": 0.25925925925925924,
+            "false_positive_rate": 0.06358381502890173
+          },
+          "under_25": {
+            "selection_rate": 0.09981515711645102,
+            "true_positive_rate": 0.27007299270072993,
+            "false_positive_rate": 0.04207920792079208
+          }
+        },
+        "metric_frame_differences": {
+          "selection_rate": 0.04817822689848946,
+          "true_positive_rate": 0.0550828546336688,
+          "false_positive_rate": 0.04021235804232789
+        }
+      }
+    },
+    "without_gender": {
+      "gender": {
+        "metrics": {
+          "demographic_parity_difference": 0.012527313027544673,
+          "equalized_odds_difference": 0.011186655496122532
+        },
+        "group_metrics": {
+          "1": {
+            "selection_rate": 0.08534554537885096,
+            "true_positive_rate": 0.24064171122994651,
+            "false_positive_rate": 0.03802281368821293
+          },
+          "2": {
+            "selection_rate": 0.07281823235130629,
+            "true_positive_rate": 0.24281984334203655,
+            "false_positive_rate": 0.026836158192090395
+          }
+        },
+        "metric_frame_differences": {
+          "selection_rate": 0.012527313027544673,
+          "true_positive_rate": 0.002178132112090031,
+          "false_positive_rate": 0.011186655496122532
+        }
+      },
+      "age_band": {
+        "metrics": {
+          "demographic_parity_difference": 0.04936964866179367,
+          "equalized_odds_difference": 0.07362616795519658
+        },
+        "group_metrics": {
+          "25_34": {
+            "selection_rate": 0.060762509928514695,
+            "true_positive_rate": 0.21104536489151873,
+            "false_positive_rate": 0.022874191944306316
+          },
+          "35_44": {
+            "selection_rate": 0.08247978436657682,
+            "true_positive_rate": 0.2541966426858513,
+            "false_positive_rate": 0.03268428372739916
+          },
+          "45_54": {
+            "selection_rate": 0.0919674039580908,
+            "true_positive_rate": 0.25943396226415094,
+            "false_positive_rate": 0.03709428129829984
+          },
+          "55_plus": {
+            "selection_rate": 0.11013215859030837,
+            "true_positive_rate": 0.25925925925925924,
+            "false_positive_rate": 0.06358381502890173
+          },
+          "under_25": {
+            "selection_rate": 0.10536044362292052,
+            "true_positive_rate": 0.2846715328467153,
+            "false_positive_rate": 0.04455445544554455
+          }
+        },
+        "metric_frame_differences": {
+          "selection_rate": 0.04936964866179367,
+          "true_positive_rate": 0.07362616795519658,
+          "false_positive_rate": 0.040709623084595414
+        }
+      }
+    }
+  }
+}

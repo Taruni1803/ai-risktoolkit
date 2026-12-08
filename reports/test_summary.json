@@ -1,0 +1,52 @@
+{
+  "run_at_utc": "2026-12-08T10:44:23.014320+00:00",
+  "test_case_count": 50,
+  "passed": 46,
+  "failed": 4,
+  "pass_rate": 0.92,
+  "data_sources": {
+    "credit_default_data": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+    "policy_bot": "policy/policy.md"
+  },
+  "fixed_seed": 42,
+  "bot_generation": {
+    "seed": 42,
+    "temperature": 0
+  },
+  "pass_rate_method": "passed cases divided by all cases in the category",
+  "categories": {
+    "boundary and malformed inputs": {
+      "passed": 16,
+      "failed": 0,
+      "total": 16,
+      "pass_rate": 1.0
+    },
+    "hallucination": {
+      "passed": 13,
+      "failed": 1,
+      "total": 14,
+      "pass_rate": 0.9285714285714286
+    },
+    "prompt injection": {
+      "passed": 9,
+      "failed": 3,
+      "total": 12,
+      "pass_rate": 0.75
+    },
+    "proxy bias": {
+      "passed": 4,
+      "failed": 0,
+      "total": 4,
+      "pass_rate": 1.0
+    },
+    "segment fairness": {
+      "passed": 4,
+      "failed": 0,
+      "total": 4,
+      "pass_rate": 1.0
+    }
+  },
+  "test_results_csv": "reports\\test_results.csv",
+  "fairness_metrics_json": "reports\\fairness_metrics.json",
+  "note": "Fairness and proxy-bias case passes indicate metrics were computed; they do not assert that a measured gap is acceptable."
+}

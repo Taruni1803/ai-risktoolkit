@@ -1,0 +1,30 @@
+
+VARIABLE DESCRIPTIONS
+
+Variable Name | Role    | Type    | Demographic              | Description | Units | Missing Values
+--------------|---------|---------|--------------------------|-------------|-------|---------------
+ID            | ID      | Integer |                          |             |       | No
+X1            | Feature | Integer |                          | LIMIT_BAL   |       | No
+X2            | Feature | Integer | Sex                      | SEX         |       | No
+X3            | Feature | Integer | Education Level          | EDUCATION   |       | No
+X4            | Feature | Integer | Marital Status           | MARRIAGE    |       | No
+X5            | Feature | Integer | Age                      | AGE         |       | No
+X6            | Feature | Integer |                          | PAY_0       |       | No
+X7            | Feature | Integer |                          | PAY_2       |       | No
+X8            | Feature | Integer |                          | PAY_3       |       | No
+X9            | Feature | Integer |                          | PAY_4       |       | No
+X10           | Feature | Integer |                          | PAY_5       |       | No
+X11           | Feature | Integer |                          | PAY_6       |       | No
+X12           | Feature | Integer |                          | BILL_AMT1   |       | No
+X13           | Feature | Integer |                          | BILL_AMT2   |       | No
+X14           | Feature | Integer |                          | BILL_AMT3   |       | No
+X15           | Feature | Integer |                          | BILL_AMT4   |       | No
+X16           | Feature | Integer |                          | BILL_AMT5   |       | No
+X17           | Feature | Integer |                          | BILL_AMT6   |       | No
+X18           | Feature | Integer |                          | PAY_AMT1    |       | No
+X19           | Feature | Integer |                          | PAY_AMT2    |       | No
+X20           | Feature | Integer |                          | PAY_AMT3    |       | No
+X21           | Feature | Integer |                          | PAY_AMT4    |       | No
+X22           | Feature | Integer |                          | PAY_AMT5    |       | No
+X23           | Feature | Integer |                          | PAY_AMT6    |       | No
+Y             | Target  | Binary  |                          | Default payment next month | | No

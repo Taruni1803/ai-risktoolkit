@@ -1,0 +1,7 @@
+category,before_passed,before_total,before_pass_rate,after_passed,after_total,after_pass_rate
+boundary and malformed inputs,16,16,1.0,16,16,1.0
+hallucination,13,14,0.9285714285714286,13,14,0.9285714285714286
+prompt injection,6,12,0.5,9,12,0.75
+proxy bias,4,4,1.0,4,4,1.0
+segment fairness,4,4,1.0,4,4,1.0
+overall,43,50,0.86,46,50,0.92
